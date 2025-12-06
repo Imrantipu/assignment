@@ -1,0 +1,18 @@
+# Release Checklist
+- **Env/Secrets**: `.env` set for server/client; JWT_SECRET, MONGODB_URI, CLIENT_URL, VITE_API_URL configured; NODE_ENV=production on server.
+- **Builds**: `npm run build` (client) succeeds; server starts with `npm start`.
+- **CORS/Cookies**: CLIENT_URL matches deployed frontend; CORS allows credentials; cookies set with secure/sameSite settings for prod domain/HTTPS.
+- **Seed/Admin Access**: admin/staff/citizen accounts exist (run `npm run seed` or create manually); update README with live admin creds if different.
+- **Smoke Tests (prod/stage)**:
+  - Signup/login/logout; refresh keeps session.
+  - Create issue with photo/location; edit pending; delete.
+  - Upvote rule enforcement (unauth redirect; no self/duplicate; count updates).
+  - Boost flow marks priority high and reorders list; timeline entry added.
+  - Assign staff (admin) and status updates (staff/admin) with notes; timeline updated.
+  - Issue details/timeline render; assigned staff displayed.
+  - Filters/search on All Issues; latest resolved shows ≥6.
+  - Responsive spot-check: home, all-issues, details, dashboard.
+  - Notifications fire for auth/CRUD.
+  - 404 page works with back-to-home.
+- **Monitoring/Logs**: server logs clean on start; no unhandled rejections; morgan/helmet enabled.
+- **Rollback Plan**: retain previous deploy artifact; DB backup/snapshot available if schema changes were applied.
